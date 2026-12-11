@@ -1,0 +1,36 @@
+{
+  "name": "glxy96-thumbnails",
+  "version": "1.0.0",
+  "description": "glxy96 build-time thumbnail emitter: square 480px WebP derivatives for cards (no original-size images in the grid)",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "quartz": {
+    "name": "glxy96-thumbnails",
+    "displayName": "glxy96 Thumbnails",
+    "category": "emitter",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "requiresInstall": false,
+    "dependencies": [],
+    "defaultOrder": 5,
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "size": 480,
+      "quality": 76
+    },
+    "optionSchema": {
+      "size": {
+        "type": "number"
+      },
+      "quality": {
+        "type": "number"
+      }
+    }
+  }
+}

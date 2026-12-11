@@ -184,6 +184,13 @@ plugins:
     enabled: true
   - source: "@quartz-community/cname"
     enabled: true
+  # カード用サムネイルをビルド時に生成（原寸画像をグリッドに使わない）
+  # 出力は assets/thumbnails/*.webp。ソースの assets/ を上書きしない。
+  - source: "./plugins/glxy96-thumbnails"
+    enabled: true
+    options:
+      size: 480
+      quality: 76
   # --- components ---
   - source: "@quartz-community/explorer"
     enabled: true
