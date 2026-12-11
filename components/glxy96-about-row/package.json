@@ -1,0 +1,34 @@
+{
+  "name": "glxy96-about-row",
+  "version": "1.0.0",
+  "description": "glxy96 About navigation: Recent Notes-styled About link row on the index (explorer entry comes from contentIndex)",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "quartz": {
+    "name": "glxy96-about-row",
+    "displayName": "glxy96 About Row",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "requiresInstall": false,
+    "dependencies": [],
+    "defaultOptions": {},
+    "optionSchema": {},
+    "components": {
+      "AboutRow": {
+        "displayName": "glxy96 About Row",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 45
+      }
+    }
+  }
+}

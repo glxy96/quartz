@@ -1,6 +1,12 @@
 {
   "version": "1.0.0",
   "plugins": {
+    "glxy96-about-row": {
+      "source": "./components/glxy96-about-row",
+      "resolved": "/Users/ginga/repos/glxy96-pkm-blog/quartz/components/glxy96-about-row",
+      "commit": "local",
+      "installedAt": "2026-11-08T16:07:43.472Z"
+    },
     "glxy96-content-meta": {
       "source": "./components/glxy96-content-meta",
       "resolved": "/Users/ginga/repos/quartz/components/glxy96-content-meta",

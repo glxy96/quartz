@@ -194,6 +194,18 @@ plugins:
   # --- components ---
   - source: "@quartz-community/explorer"
     enabled: true
+    options:
+      # About をツリー先頭に固定（A4/A7）。ツリー項目は contentIndex に載る
+      # 通常ページから生成する。about の unlisted 扱いは中身確定時の未決事項。
+      sortFn: |
+        (a, b) => {
+          const A = 'about';
+          if (a.slugSegment === A && b.slugSegment !== A) return -1;
+          if (b.slugSegment === A && a.slugSegment !== A) return 1;
+          const af = !!a.isFolder, bf = !!b.isFolder;
+          if (af === bf) return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: 'base' });
+          return af ? -1 : 1;
+        }
     layout:
       position: left
       priority: 50
@@ -296,6 +308,12 @@ plugins:
     layout:
       position: afterBody
       priority: 40
+  # Recent Notes 直上の About 行（A5.1 と同じ見た目）＋ツリー先頭 About
+  - source: "./components/glxy96-about-row"
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 45
   # 記事末尾の「ほかの記事」3件（slug seed の決定的ランダム）
   - source: "./components/glxy96-related-notes"
     enabled: true
