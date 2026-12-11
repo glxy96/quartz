@@ -220,6 +220,8 @@ plugins:
     layout:
       position: beforeBody
       priority: 10
+      # index は「名乗らない」トップなので home 見出しを出さない
+      condition: not-index
   # v4: 独自ContentMeta (公開日+更新日) — npm版content-metaは無効化、ローカル版を使用
   - source: "@quartz-community/content-meta"
     enabled: false
