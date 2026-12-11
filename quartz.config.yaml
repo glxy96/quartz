@@ -100,6 +100,9 @@ plugins:
       ref: "v1.0.0"
     enabled: true
     order: 45
+  # 画像の拡大表示（クリックで全画面）
+  - source: "github:vazome/quartz-image-zoom"
+    enabled: true
   - source: "@quartz-community/github-flavored-markdown"
     enabled: true
     order: 40

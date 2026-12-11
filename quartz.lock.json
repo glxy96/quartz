@@ -78,6 +78,12 @@
       "resolved": "/Users/ginga/repos/quartz/plugins/og-image",
       "commit": "local",
       "installedAt": "2026-11-05T18:58:33.102Z"
+    },
+    "quartz-image-zoom": {
+      "source": "github:vazome/quartz-image-zoom",
+      "resolved": "https://github.com/vazome/quartz-image-zoom.git",
+      "commit": "eb516f150d95859c31c1fa5507f2fd81b35bbb15",
+      "installedAt": "2026-12-10T13:48:26.713Z"
     }
   }
 }
