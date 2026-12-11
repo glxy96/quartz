@@ -84,6 +84,14 @@ plugins:
       enableVideoEmbed: true
       enableCheckbox: false
     order: 30
+  # 画像直後の脚注を figure/figcaption にする（OFM の後、order 35）
+  - source:
+      repo: "https://github.com/glxy96/quartz-plugins.git"
+      subdir: "footnote-figcaption"
+      name: "footnote-figcaption"
+      ref: "v1.0.0"
+    enabled: true
+    order: 35
   - source: "@quartz-community/github-flavored-markdown"
     enabled: true
     order: 40
