@@ -62,6 +62,10 @@ plugins:
         dark: github-dark
       keepBackground: false
     order: 20
+  # 本文最初の画像参照を file.data に記録（カード選別用）
+  - source: "./plugins/glxy96-note-image"
+    enabled: true
+    order: 15
   # v4: ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }) — 残りはv4既定値と同一
   # (enableCheckbox: false はv4既定値。テンプレートの true とは異なる)
   - source: "@quartz-community/obsidian-flavored-markdown"

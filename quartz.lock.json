@@ -13,6 +13,12 @@
       "commit": "local",
       "installedAt": "2026-11-05T18:58:33.103Z"
     },
+    "glxy96-note-image": {
+      "source": "./plugins/glxy96-note-image",
+      "resolved": "/Users/ginga/repos/glxy96-pkm-blog/quartz/plugins/glxy96-note-image",
+      "commit": "local",
+      "installedAt": "2026-11-08T16:08:44.899Z"
+    },
     "og-image": {
       "source": "./plugins/og-image",
       "resolved": "/Users/ginga/repos/quartz/plugins/og-image",
