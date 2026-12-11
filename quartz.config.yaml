@@ -92,6 +92,14 @@ plugins:
       ref: "v1.0.0"
     enabled: true
     order: 35
+  # frontmatter noindex: true のページに robots noindex を出す
+  - source:
+      repo: "https://github.com/glxy96/quartz-plugins.git"
+      subdir: "noindex"
+      name: "noindex"
+      ref: "v1.0.0"
+    enabled: true
+    order: 45
   - source: "@quartz-community/github-flavored-markdown"
     enabled: true
     order: 40
