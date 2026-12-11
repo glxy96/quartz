@@ -265,6 +265,12 @@ plugins:
       position: left
       priority: 35
       group: toolbar
+  # リーダーモード既定ON（描画前初期化・手動OFF尊重・モバイル例外）
+  - source: "./components/glxy96-reader-mode"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 1
   # v4: Breadcrumbs (indexページ以外)
   - source: "@quartz-community/breadcrumbs"
     enabled: true
