@@ -1,0 +1,44 @@
+{
+  "name": "glxy96-featured-notes",
+  "version": "1.0.0",
+  "description": "glxy96 top page: square thumbnail grid built from thumbnail/cover/first body image",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "quartz": {
+    "name": "glxy96-featured-notes",
+    "displayName": "glxy96 Featured Notes",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "requiresInstall": false,
+    "dependencies": [],
+    "defaultOptions": {
+      "maxItems": 12,
+      "gap": 14
+    },
+    "optionSchema": {
+      "maxItems": {
+        "type": "number"
+      },
+      "gap": {
+        "type": "number"
+      }
+    },
+    "components": {
+      "FeaturedNotes": {
+        "displayName": "glxy96 Featured Notes",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 40
+      }
+    }
+  }
+}

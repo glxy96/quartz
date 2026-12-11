@@ -284,6 +284,16 @@ plugins:
     layout:
       position: afterBody
       priority: 50
+  # トップ主役の正方形サムネイルグリッド（デフォルト12件 / modified 降順）
+  # gap と最大件数はここで変更できる。maxItems は正の整数なら12超も可。
+  - source: "./components/glxy96-featured-notes"
+    enabled: true
+    options:
+      maxItems: 12
+      gap: 14
+    layout:
+      position: afterBody
+      priority: 40
   - source: "@quartz-community/spacer"
     enabled: true
     options: {}

@@ -7,6 +7,12 @@
       "commit": "local",
       "installedAt": "2026-11-05T18:58:33.102Z"
     },
+    "glxy96-featured-notes": {
+      "source": "./components/glxy96-featured-notes",
+      "resolved": "/Users/ginga/repos/glxy96-pkm-blog/quartz/components/glxy96-featured-notes",
+      "commit": "local",
+      "installedAt": "2026-11-08T16:07:43.472Z"
+    },
     "glxy96-footer": {
       "source": "./components/glxy96-footer",
       "resolved": "/Users/ginga/repos/quartz/components/glxy96-footer",
