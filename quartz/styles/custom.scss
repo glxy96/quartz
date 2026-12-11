@@ -1,3 +1,14 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// quartz-image-zoom の角丸・影を打ち消す（写真を切り抜かない）。詳細度で優先させる。
+html body article .lightbox-image,
+html body article .lightbox-image:hover {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html body dialog.lightbox img {
+  border-radius: 0;
+}
