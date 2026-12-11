@@ -1,6 +1,18 @@
 {
   "version": "1.0.0",
   "plugins": {
+    "footnote-figcaption": {
+      "source": {
+        "repo": "https://github.com/glxy96/quartz-plugins.git",
+        "subdir": "footnote-figcaption",
+        "name": "footnote-figcaption",
+        "ref": "v1.0.0"
+      },
+      "resolved": "https://github.com/glxy96/quartz-plugins.git",
+      "commit": "bc4af8eb7b59f23c14ba55d381b4248a7e40be6a",
+      "subdir": "footnote-figcaption",
+      "installedAt": "2026-12-10T15:37:52.175Z"
+    },
     "glxy96-about-row": {
       "source": "./components/glxy96-about-row",
       "resolved": "/Users/ginga/repos/glxy96-pkm-blog/quartz/components/glxy96-about-row",
