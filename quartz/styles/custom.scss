@@ -1,3 +1,11 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+
+
+// 中身が無い About のフォルダ行は、ツリー内の1本のリンクとして見せる。
+.explorer li:has(> .folder-container[data-folderpath="about/index"]) .folder-icon,
+.explorer li:has(> .folder-container[data-folderpath="about/index"]) .folder-outer {
+  display: none;
+}
