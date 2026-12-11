@@ -1,0 +1,26 @@
+{
+  "name": "glxy96-note-image",
+  "version": "1.0.0",
+  "description": "glxy96 build metadata: records the first image reference in each note body for card selection",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "quartz": {
+    "name": "glxy96-note-image",
+    "displayName": "glxy96 Note Image",
+    "category": "transformer",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "requiresInstall": false,
+    "dependencies": [],
+    "defaultOrder": 15,
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "optionSchema": {}
+  }
+}

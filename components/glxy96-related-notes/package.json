@@ -1,0 +1,44 @@
+{
+  "name": "glxy96-related-notes",
+  "version": "1.0.0",
+  "description": "glxy96 article footer: deterministic random 3 thumbnail cards from other articles",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "quartz": {
+    "name": "glxy96-related-notes",
+    "displayName": "glxy96 Related Notes",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "requiresInstall": false,
+    "dependencies": [],
+    "defaultOptions": {
+      "relatedCount": 3,
+      "gap": 12
+    },
+    "optionSchema": {
+      "relatedCount": {
+        "type": "number"
+      },
+      "gap": {
+        "type": "number"
+      }
+    },
+    "components": {
+      "RelatedNotes": {
+        "displayName": "glxy96 Related Notes",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 45
+      }
+    }
+  }
+}

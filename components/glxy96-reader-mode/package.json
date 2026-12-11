@@ -1,0 +1,34 @@
+{
+  "name": "glxy96-reader-mode",
+  "version": "1.0.0",
+  "description": "glxy96 reader mode default ON before first paint, manual OFF respected, mobile sidebar exception",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "quartz": {
+    "name": "glxy96-reader-mode",
+    "displayName": "glxy96 Reader Mode",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "requiresInstall": false,
+    "dependencies": [],
+    "defaultOptions": {},
+    "optionSchema": {},
+    "components": {
+      "ReaderModeInit": {
+        "displayName": "glxy96 Reader Mode",
+        "defaultPosition": "beforeBody",
+        "defaultPriority": 1
+      }
+    }
+  }
+}

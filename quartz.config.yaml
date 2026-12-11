@@ -62,6 +62,10 @@ plugins:
         dark: github-dark
       keepBackground: false
     order: 20
+  # 本文最初の画像参照を file.data に記録（カード選別用）
+  - source: "./plugins/glxy96-note-image"
+    enabled: true
+    order: 15
   # v4: ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }) — 残りはv4既定値と同一
   # (enableCheckbox: false はv4既定値。テンプレートの true とは異なる)
   - source: "@quartz-community/obsidian-flavored-markdown"
@@ -180,9 +184,28 @@ plugins:
     enabled: true
   - source: "@quartz-community/cname"
     enabled: true
+  # カード用サムネイルをビルド時に生成（原寸画像をグリッドに使わない）
+  # 出力は assets/thumbnails/*.webp。ソースの assets/ を上書きしない。
+  - source: "./plugins/glxy96-thumbnails"
+    enabled: true
+    options:
+      size: 480
+      quality: 76
   # --- components ---
   - source: "@quartz-community/explorer"
     enabled: true
+    options:
+      # About をツリー先頭に固定（A4/A7）。ツリー項目は contentIndex に載る
+      # 通常ページから生成する。about の unlisted 扱いは中身確定時の未決事項。
+      sortFn: |
+        (a, b) => {
+          const A = 'about';
+          if (a.slugSegment === A && b.slugSegment !== A) return -1;
+          if (b.slugSegment === A && a.slugSegment !== A) return 1;
+          const af = !!a.isFolder, bf = !!b.isFolder;
+          if (af === bf) return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: 'base' });
+          return af ? -1 : 1;
+        }
     layout:
       position: left
       priority: 50
@@ -209,6 +232,8 @@ plugins:
     layout:
       position: beforeBody
       priority: 10
+      # index は「名乗らない」トップなので home 見出しを出さない
+      condition: not-index
   # v4: 独自ContentMeta (公開日+更新日) — npm版content-metaは無効化、ローカル版を使用
   - source: "@quartz-community/content-meta"
     enabled: false
@@ -240,6 +265,12 @@ plugins:
       position: left
       priority: 35
       group: toolbar
+  # リーダーモード既定ON（描画前初期化・手動OFF尊重・モバイル例外）
+  - source: "./components/glxy96-reader-mode"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 1
   # v4: Breadcrumbs (indexページ以外)
   - source: "@quartz-community/breadcrumbs"
     enabled: true
@@ -273,6 +304,31 @@ plugins:
     layout:
       position: afterBody
       priority: 50
+  # トップ主役の正方形サムネイルグリッド（デフォルト12件 / modified 降順）
+  # gap と最大件数はここで変更できる。maxItems は正の整数なら12超も可。
+  - source: "./components/glxy96-featured-notes"
+    enabled: true
+    options:
+      maxItems: 12
+      gap: 14
+    layout:
+      position: afterBody
+      priority: 40
+  # Recent Notes 直上の About 行（A5.1 と同じ見た目）＋ツリー先頭 About
+  - source: "./components/glxy96-about-row"
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 45
+  # 記事末尾の「ほかの記事」3件（slug seed の決定的ランダム）
+  - source: "./components/glxy96-related-notes"
+    enabled: true
+    options:
+      relatedCount: 3
+      gap: 12
+    layout:
+      position: afterBody
+      priority: 45
   - source: "@quartz-community/spacer"
     enabled: true
     options: {}
