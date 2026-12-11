@@ -296,6 +296,15 @@ plugins:
     layout:
       position: afterBody
       priority: 40
+  # 記事末尾の「ほかの記事」3件（slug seed の決定的ランダム）
+  - source: "./components/glxy96-related-notes"
+    enabled: true
+    options:
+      relatedCount: 3
+      gap: 12
+    layout:
+      position: afterBody
+      priority: 45
   - source: "@quartz-community/spacer"
     enabled: true
     options: {}

@@ -25,6 +25,12 @@
       "commit": "local",
       "installedAt": "2026-11-08T16:08:44.899Z"
     },
+    "glxy96-related-notes": {
+      "source": "./components/glxy96-related-notes",
+      "resolved": "/Users/ginga/repos/glxy96-pkm-blog/quartz/components/glxy96-related-notes",
+      "commit": "local",
+      "installedAt": "2026-11-08T16:07:43.472Z"
+    },
     "glxy96-thumbnails": {
       "source": "./plugins/glxy96-thumbnails",
       "resolved": "/Users/ginga/repos/glxy96-pkm-blog/quartz/plugins/glxy96-thumbnails",
