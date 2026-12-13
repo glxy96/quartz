@@ -29,3 +29,9 @@ html body article .lightbox-image:hover {
 html body dialog.lightbox img {
   border-radius: 0;
 }
+
+// 子ページを持たないフォルダページ（about など）に「0件のページ」だけが出る。
+// フォルダの一覧そのものが空なら、見出しだけ残さずまるごと隠す。
+.page-listing:has(.section-ul:empty) {
+  display: none;
+}
