@@ -227,11 +227,27 @@ plugins:
     layout:
       position: left
       priority: 50
+  # トップは全リンクの頂点でグラフが1点になるため出さない。記事ページでは
+  # 関連の広がりが見えるように、深さ2・ノード大きめ・広め配置にする。
   - source: "@quartz-community/graph"
     enabled: true
+    options:
+      localGraph:
+        depth: 2
+        scale: 1
+        fontSize: 1
+        repelForce: 0.8
+        linkDistance: 30
+      globalGraph:
+        depth: 2
+        scale: 1
+        fontSize: 1
+        repelForce: 0.8
+        linkDistance: 30
     layout:
       position: right
       priority: 10
+      condition: not-index
   - source: "@quartz-community/search"
     enabled: true
     layout:
