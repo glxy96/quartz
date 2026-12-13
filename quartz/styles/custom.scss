@@ -3,6 +3,15 @@
 // put your custom CSS here!
 
 
+// モバイルのエクスプローラーは初期描画では collapsed クラスが付いておらず、
+// 全画面ドロワーが一瞬見えてから畳まれる。開いている合図（mobile-no-scroll）が
+// 出るまでは隠し、開いた後は Quartz 本来の規則に任せる。
+@media (max-width: 800px) {
+  html:not(.mobile-no-scroll) .explorer > .explorer-content {
+    visibility: hidden !important;
+    transform: translate(-100vw) !important;
+  }
+}
 
 // 中身が無い About のフォルダ行は、ツリー内の1本のリンクとして見せる。
 .explorer li:has(> .folder-container[data-folderpath="about/index"]) .folder-icon,
