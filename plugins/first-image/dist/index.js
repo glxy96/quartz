@@ -1,4 +1,4 @@
-import { firstImageSource } from "../../../components/glxy96-notes-shared/index.js"
+import { firstImageSource } from "../../../components/note-cards/index.js"
 
 const NAME = "Glxy96NoteImage"
 

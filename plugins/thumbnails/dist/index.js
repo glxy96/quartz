@@ -6,7 +6,7 @@ import {
   isArticlePage,
   resolvePageThumb,
   thumbInfo,
-} from "../../../components/glxy96-notes-shared/index.js"
+} from "../../../components/note-cards/index.js"
 
 const NAME = "Glxy96Thumbnails"
 

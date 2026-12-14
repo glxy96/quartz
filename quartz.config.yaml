@@ -58,7 +58,7 @@ plugins:
         dark: github-dark
       keepBackground: false
     order: 20
-  - source: ./plugins/glxy96-note-image
+  - source: ./plugins/first-image
     enabled: true
     order: 15
   - source: "@quartz-community/obsidian-flavored-markdown"
@@ -185,7 +185,7 @@ plugins:
     enabled: true
   - source: "@quartz-community/cname"
     enabled: true
-  - source: ./plugins/glxy96-thumbnails
+  - source: ./plugins/thumbnails
     enabled: true
     options:
       size: 480
@@ -247,7 +247,7 @@ plugins:
       condition: not-index
   - source: "@quartz-community/content-meta"
     enabled: false
-  - source: ./components/glxy96-content-meta
+  - source: ./components/content-meta
     enabled: true
     layout:
       position: beforeBody
@@ -274,7 +274,7 @@ plugins:
       position: left
       priority: 35
       group: toolbar
-  - source: ./components/glxy96-reader-mode
+  - source: ./components/reader-mode
     enabled: true
     layout:
       position: beforeBody
@@ -295,7 +295,7 @@ plugins:
       priority: 10
   - source: "@quartz-community/footer"
     enabled: false
-  - source: ./components/glxy96-footer
+  - source: ./components/footer
     enabled: true
     layout:
       position: footer
@@ -310,7 +310,7 @@ plugins:
     layout:
       position: afterBody
       priority: 50
-  - source: ./components/glxy96-featured-notes
+  - source: ./components/featured-notes
     enabled: true
     options:
       maxItems: 12
@@ -318,7 +318,7 @@ plugins:
     layout:
       position: afterBody
       priority: 40
-  - source: ./components/glxy96-related-notes
+  - source: ./components/related-notes
     enabled: true
     options:
       relatedCount: 3
