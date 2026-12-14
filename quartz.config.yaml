@@ -217,9 +217,11 @@ plugins:
       # About はカテゴリの後ろに置く（上から順に見る人がカテゴリを期待するため）
       sortFn: |
         (a, b) => {
-          const A = 'about';
-          const aa = a.slugSegment === A, ba = b.slugSegment === A;
-          if (aa !== ba) return aa ? 1 : -1;
+          // 上から見る人の期待順。名前順ではなくこの順で並べ、載っていない名前はその後ろへ。
+          const rank = { music: 0, tech: 1, misc: 2, weekly: 3, about: 9 };
+          const ra = rank[a.slugSegment], rb = rank[b.slugSegment];
+          if (ra !== undefined && rb !== undefined && ra !== rb) return ra - rb;
+          if ((ra !== undefined) !== (rb !== undefined)) return ra !== undefined ? -1 : 1;
           const af = !!a.isFolder, bf = !!b.isFolder;
           if (af === bf) return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: 'base' });
           return af ? -1 : 1;
