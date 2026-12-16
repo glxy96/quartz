@@ -1,7 +1,7 @@
 {
   "name": "og-image",
   "version": "1.0.0",
-  "description": "glxy96 vendored copy of @quartz-community/og-image with local Noto Sans JP fonts for Japanese OGP (port of v4 CustomOgImages + util/og.tsx)",
+  "description": "vendored copy of @quartz-community/og-image with local Noto Sans JP fonts for Japanese OGP (port of v4 CustomOgImages + util/og.tsx)",
   "type": "module",
   "main": "./dist/index.js",
   "exports": {

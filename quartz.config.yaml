@@ -1,6 +1,4 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
-# Quartz v5 config — glxy96.com
-# v4 (quartz.config.ts / quartz.layout.ts) から移植。詳細: glxy96-pkm-blog-site-project/phases/01-v5-parallel-build.md
 configuration:
   pageTitle: glxy96.com
   pageTitleSuffix: ""
@@ -43,8 +41,6 @@ configuration:
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#b3aa0288"
 plugins:
-  # --- transformers ---
-  # v4: CreatedModifiedDate({ priority: ["frontmatter", "git", "filesystem"] }) + defaultDateType: "modified"
   - source: "@quartz-community/created-modified-date"
     enabled: true
     options:
@@ -62,8 +58,9 @@ plugins:
         dark: github-dark
       keepBackground: false
     order: 20
-  # v4: ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }) — 残りはv4既定値と同一
-  # (enableCheckbox: false はv4既定値。テンプレートの true とは異なる)
+  - source: ./plugins/first-image
+    enabled: true
+    order: 15
   - source: "@quartz-community/obsidian-flavored-markdown"
     enabled: true
     options:
@@ -80,10 +77,27 @@ plugins:
       enableVideoEmbed: true
       enableCheckbox: false
     order: 30
+  - source:
+      repo: https://github.com/glxy96/quartz-plugins.git
+      subdir: footnote-figcaption
+      name: footnote-figcaption
+      ref: v1.0.1
+    enabled: true
+    order: 35
+  - source:
+      repo: https://github.com/glxy96/quartz-plugins.git
+      subdir: noindex
+      name: noindex
+      ref: v1.0.0
+    enabled: true
+    order: 45
+  - source:
+      repo: https://github.com/glxy96/quartz-image-zoom.git
+      ref: v1.0.0
+    enabled: true
   - source: "@quartz-community/github-flavored-markdown"
     enabled: true
     order: 40
-  # v4: TableOfContents() (contentページの右sidebarはDesktopOnly表示)
   - source: "@quartz-community/table-of-contents"
     enabled: true
     order: 50
@@ -91,7 +105,6 @@ plugins:
       position: right
       priority: 30
       display: desktop-only
-  # v4: CrawlLinks({ markdownLinkResolution: "shortest" })
   - source: "@quartz-community/crawl-links"
     enabled: true
     options:
@@ -108,7 +121,6 @@ plugins:
   - source: "@quartz-community/citations"
     enabled: false
     order: 85
-  # v4: HardLineBreaks()
   - source: "@quartz-community/hard-line-breaks"
     enabled: true
     order: 90
@@ -125,7 +137,6 @@ plugins:
     options:
       theme: default
       mode: both
-  # v4: filters: [RemoveDrafts()]
   - source: "@quartz-community/remove-draft"
     enabled: true
   - source: "@quartz-community/explicit-publish"
@@ -147,11 +158,8 @@ plugins:
       position: afterBody
       priority: 50
       display: all
-  # v4: AliasRedirects() — v5は既定でenableCaseRedirects: true (大文字URL→小文字リダイレクト)
   - source: "@quartz-community/alias-redirects"
     enabled: true
-  # --- emitters ---
-  # v4: ContentIndex({ enableSiteMap: true, enableRSS: true })
   - source: "@quartz-community/content-index"
     enabled: true
     options:
@@ -169,28 +177,55 @@ plugins:
     enabled: true
     options: {}
     order: 50
-  # v4: Favicon() — quartz/static/icon.png (カスタムfavicon)
   - source: "@quartz-community/favicon"
     enabled: true
-  # v4: CustomOgImages() + Noto Sans JPローカルフォント (util/og.tsx 移植)
-  # npm版og-imageは無効化し、ローカルvendored版 (./plugins/og-image) を使用
   - source: "@quartz-community/og-image"
     enabled: false
-  - source: "./plugins/og-image"
+  - source: ./plugins/og-image
     enabled: true
   - source: "@quartz-community/cname"
     enabled: true
-  # --- components ---
+  - source: ./plugins/thumbnails
+    enabled: true
+    options:
+      size: 480
+      quality: 76
   - source: "@quartz-community/explorer"
     enabled: true
+    options:
+      sortFn: >
+        (a, b) => {
+          // 上から見る人の期待順。名前順ではなくこの順で並べ、載っていない名前はその後ろへ。
+          const rank = { music: 0, tech: 1, misc: 2, weekly: 3, about: 9 };
+          const ra = rank[a.slugSegment], rb = rank[b.slugSegment];
+          if (ra !== undefined && rb !== undefined && ra !== rb) return ra - rb;
+          if ((ra !== undefined) !== (rb !== undefined)) return ra !== undefined ? -1 : 1;
+          const af = !!a.isFolder, bf = !!b.isFolder;
+          if (af === bf) return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: 'base' });
+          return af ? -1 : 1;
+        }
     layout:
       position: left
       priority: 50
   - source: "@quartz-community/graph"
     enabled: true
+    options:
+      localGraph:
+        depth: 2
+        scale: 1
+        fontSize: 1
+        repelForce: 0.8
+        linkDistance: 30
+      globalGraph:
+        depth: 2
+        scale: 1
+        fontSize: 1
+        repelForce: 0.8
+        linkDistance: 30
     layout:
       position: right
       priority: 10
+      condition: not-index
   - source: "@quartz-community/search"
     enabled: true
     layout:
@@ -209,15 +244,14 @@ plugins:
     layout:
       position: beforeBody
       priority: 10
-  # v4: 独自ContentMeta (公開日+更新日) — npm版content-metaは無効化、ローカル版を使用
+      condition: not-index
   - source: "@quartz-community/content-meta"
     enabled: false
-  - source: "./components/glxy96-content-meta"
+  - source: ./components/content-meta
     enabled: true
     layout:
       position: beforeBody
       priority: 20
-  # v4: TagList() (contentページのみ。リストページには非表示)
   - source: "@quartz-community/tag-list"
     enabled: true
     layout:
@@ -240,7 +274,11 @@ plugins:
       position: left
       priority: 35
       group: toolbar
-  # v4: Breadcrumbs (indexページ以外)
+  - source: ./components/reader-mode
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 1
   - source: "@quartz-community/breadcrumbs"
     enabled: true
     layout:
@@ -255,24 +293,39 @@ plugins:
     layout:
       position: afterBody
       priority: 10
-  # v4: 独自Footer (シンプル表示) — npm版footerは無効化、ローカル版を使用
   - source: "@quartz-community/footer"
     enabled: false
-  - source: "./components/glxy96-footer"
+  - source: ./components/footer
     enabled: true
     layout:
       position: footer
       priority: 50
-  # v4: RecentNotes({ title: "Recent Notes", limit: 5, showTags: true })
   - source: "@quartz-community/recent-notes"
     enabled: true
     options:
       title: Recent Notes
       limit: 5
       showTags: true
+      hideFolderPages: true
     layout:
       position: afterBody
       priority: 50
+  - source: ./components/featured-notes
+    enabled: true
+    options:
+      maxItems: 12
+      gap: 14
+    layout:
+      position: afterBody
+      priority: 40
+  - source: ./components/related-notes
+    enabled: true
+    options:
+      relatedCount: 3
+      gap: 12
+    layout:
+      position: afterBody
+      priority: 45
   - source: "@quartz-community/spacer"
     enabled: true
     options: {}
@@ -281,18 +334,14 @@ plugins:
       position: left
       priority: 25
       display: mobile-only
-  # v5のフロントマター解析はここで行う（v4のFrontMatter相当）。
-  # v4と同等にpropertiesパネルを表示しない（hidePropertiesView: true）
   - source: "@quartz-community/note-properties"
     enabled: true
     options:
       hidePropertiesView: true
-  # v4に相当するプラグインが存在し、コンテンツにもexcalidrawファイルがないため無効化
   - source: "@quartz-community/obsidian-plugin-excalidraw"
     enabled: false
 layout:
   groups:
-    # v4: Flex の既定 gap 1rem
     toolbar:
       priority: 35
       direction: row
@@ -304,7 +353,6 @@ layout:
         left: []
         right: []
     content: {}
-    # v4: リストページ (folder/tag) は TagList・ReaderMode なし、右sidebarなし
     folder:
       exclude:
         - reader-mode

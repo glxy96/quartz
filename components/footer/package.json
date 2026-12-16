@@ -1,11 +1,11 @@
 {
-  "name": "glxy96-footer",
+  "name": "footer",
   "version": "1.0.0",
-  "description": "glxy96 custom footer (port of v4 Footer): © year baseUrl | Built with Quartz v{version}, no links",
+  "description": "custom footer (port of v4 Footer): © year baseUrl | Built with Quartz v{version}, no links",
   "type": "module",
   "quartz": {
-    "name": "glxy96-footer",
-    "displayName": "glxy96 Footer",
+    "name": "footer",
+    "displayName": "Footer",
     "category": "component",
     "version": "1.0.0",
     "quartzVersion": ">=5.0.0",
@@ -14,7 +14,7 @@
     "optionSchema": {},
     "components": {
       "Footer": {
-        "displayName": "glxy96 Footer",
+        "displayName": "Footer",
         "defaultPosition": "footer",
         "defaultPriority": 50
       }
