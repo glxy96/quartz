@@ -1,59 +1,86 @@
 {
   "version": "1.0.0",
   "plugins": {
-    "glxy96-about-row": {
-      "source": "./components/glxy96-about-row",
-      "resolved": "/Users/ginga/repos/glxy96-pkm-blog/quartz/components/glxy96-about-row",
+    "content-meta": {
+      "source": "./components/content-meta",
+      "resolved": "./components/content-meta",
       "commit": "local",
-      "installedAt": "2026-11-08T16:07:43.472Z"
+      "installedAt": "2026-12-14T12:34:19.403Z"
     },
-    "glxy96-content-meta": {
-      "source": "./components/glxy96-content-meta",
-      "resolved": "/Users/ginga/repos/quartz/components/glxy96-content-meta",
+    "featured-notes": {
+      "source": "./components/featured-notes",
+      "resolved": "./components/featured-notes",
       "commit": "local",
-      "installedAt": "2026-11-05T18:58:33.102Z"
+      "installedAt": "2026-12-14T12:34:19.403Z"
     },
-    "glxy96-featured-notes": {
-      "source": "./components/glxy96-featured-notes",
-      "resolved": "/Users/ginga/repos/glxy96-pkm-blog/quartz/components/glxy96-featured-notes",
+    "first-image": {
+      "source": "./plugins/first-image",
+      "resolved": "./plugins/first-image",
       "commit": "local",
-      "installedAt": "2026-11-08T16:07:43.472Z"
+      "installedAt": "2026-12-14T12:34:19.402Z"
     },
-    "glxy96-footer": {
-      "source": "./components/glxy96-footer",
-      "resolved": "/Users/ginga/repos/quartz/components/glxy96-footer",
+    "footer": {
+      "source": "./components/footer",
+      "resolved": "./components/footer",
       "commit": "local",
-      "installedAt": "2026-11-05T18:58:33.103Z"
+      "installedAt": "2026-12-14T12:34:19.403Z"
     },
-    "glxy96-note-image": {
-      "source": "./plugins/glxy96-note-image",
-      "resolved": "/Users/ginga/repos/glxy96-pkm-blog/quartz/plugins/glxy96-note-image",
-      "commit": "local",
-      "installedAt": "2026-11-08T16:08:44.899Z"
+    "footnote-figcaption": {
+      "source": {
+        "repo": "https://github.com/glxy96/quartz-plugins.git",
+        "subdir": "footnote-figcaption",
+        "name": "footnote-figcaption",
+        "ref": "v1.0.1"
+      },
+      "resolved": "https://github.com/glxy96/quartz-plugins.git",
+      "commit": "d2c554b0fffc933c5ad8f94fb479d6ec30961106",
+      "subdir": "footnote-figcaption",
+      "installedAt": "2026-12-16T12:32:40.739Z"
     },
-    "glxy96-reader-mode": {
-      "source": "./components/glxy96-reader-mode",
-      "resolved": "/Users/ginga/repos/glxy96-pkm-blog/quartz/components/glxy96-reader-mode",
-      "commit": "local",
-      "installedAt": "2026-11-08T16:07:43.472Z"
-    },
-    "glxy96-related-notes": {
-      "source": "./components/glxy96-related-notes",
-      "resolved": "/Users/ginga/repos/glxy96-pkm-blog/quartz/components/glxy96-related-notes",
-      "commit": "local",
-      "installedAt": "2026-11-08T16:07:43.472Z"
-    },
-    "glxy96-thumbnails": {
-      "source": "./plugins/glxy96-thumbnails",
-      "resolved": "/Users/ginga/repos/glxy96-pkm-blog/quartz/plugins/glxy96-thumbnails",
-      "commit": "local",
-      "installedAt": "2026-11-08T16:07:43.471Z"
+    "noindex": {
+      "source": {
+        "repo": "https://github.com/glxy96/quartz-plugins.git",
+        "subdir": "noindex",
+        "name": "noindex",
+        "ref": "v1.0.0"
+      },
+      "resolved": "https://github.com/glxy96/quartz-plugins.git",
+      "commit": "bc4af8eb7b59f23c14ba55d381b4248a7e40be6a",
+      "subdir": "noindex",
+      "installedAt": "2026-12-14T12:34:20.090Z"
     },
     "og-image": {
       "source": "./plugins/og-image",
-      "resolved": "/Users/ginga/repos/quartz/plugins/og-image",
+      "resolved": "./plugins/og-image",
       "commit": "local",
-      "installedAt": "2026-11-05T18:58:33.102Z"
+      "installedAt": "2026-12-14T12:34:19.403Z"
+    },
+    "quartz-image-zoom": {
+      "source": {
+        "repo": "https://github.com/glxy96/quartz-image-zoom.git",
+        "ref": "v1.0.0"
+      },
+      "resolved": "https://github.com/glxy96/quartz-image-zoom.git",
+      "commit": "eb516f150d95859c31c1fa5507f2fd81b35bbb15",
+      "installedAt": "2026-12-14T12:34:20.083Z"
+    },
+    "reader-mode": {
+      "source": "./components/reader-mode",
+      "resolved": "./components/reader-mode",
+      "commit": "local",
+      "installedAt": "2026-12-14T12:34:19.403Z"
+    },
+    "related-notes": {
+      "source": "./components/related-notes",
+      "resolved": "./components/related-notes",
+      "commit": "local",
+      "installedAt": "2026-12-14T12:34:19.403Z"
+    },
+    "thumbnails": {
+      "source": "./plugins/thumbnails",
+      "resolved": "./plugins/thumbnails",
+      "commit": "local",
+      "installedAt": "2026-12-14T12:34:19.403Z"
     }
   }
 }

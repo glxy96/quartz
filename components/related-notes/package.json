@@ -1,7 +1,7 @@
 {
-  "name": "glxy96-featured-notes",
+  "name": "related-notes",
   "version": "1.0.0",
-  "description": "glxy96 top page: square thumbnail grid built from thumbnail/cover/first body image",
+  "description": "article footer: deterministic random 3 thumbnail cards from other articles",
   "type": "module",
   "main": "dist/index.js",
   "exports": {
@@ -14,19 +14,19 @@
     "./package.json": "./package.json"
   },
   "quartz": {
-    "name": "glxy96-featured-notes",
-    "displayName": "glxy96 Featured Notes",
+    "name": "related-notes",
+    "displayName": "Related Notes",
     "category": "component",
     "version": "1.0.0",
     "quartzVersion": ">=5.0.0",
     "requiresInstall": false,
     "dependencies": [],
     "defaultOptions": {
-      "maxItems": 12,
-      "gap": 14
+      "relatedCount": 3,
+      "gap": 12
     },
     "optionSchema": {
-      "maxItems": {
+      "relatedCount": {
         "type": "number"
       },
       "gap": {
@@ -34,10 +34,10 @@
       }
     },
     "components": {
-      "FeaturedNotes": {
-        "displayName": "glxy96 Featured Notes",
+      "RelatedNotes": {
+        "displayName": "Related Notes",
         "defaultPosition": "afterBody",
-        "defaultPriority": 40
+        "defaultPriority": 45
       }
     }
   }

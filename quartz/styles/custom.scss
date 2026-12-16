@@ -3,9 +3,35 @@
 // put your custom CSS here!
 
 
+// モバイルのエクスプローラーは初期描画では collapsed クラスが付いておらず、
+// 全画面ドロワーが一瞬見えてから畳まれる。開いている合図（mobile-no-scroll）が
+// 出るまでは隠し、開いた後は Quartz 本来の規則に任せる。
+@media (max-width: 800px) {
+  html:not(.mobile-no-scroll) .explorer > .explorer-content {
+    visibility: hidden !important;
+    transform: translate(-100vw) !important;
+  }
+}
 
 // 中身が無い About のフォルダ行は、ツリー内の1本のリンクとして見せる。
 .explorer li:has(> .folder-container[data-folderpath="about/index"]) .folder-icon,
 .explorer li:has(> .folder-container[data-folderpath="about/index"]) .folder-outer {
+  display: none;
+}
+
+// quartz-image-zoom の角丸・影を打ち消す（写真を切り抜かない）。詳細度で優先させる。
+html body article .lightbox-image,
+html body article .lightbox-image:hover {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html body dialog.lightbox img {
+  border-radius: 0;
+}
+
+// 子ページを持たないフォルダページ（about など）に「0件のページ」だけが出る。
+// フォルダの一覧そのものが空なら、見出しだけ残さずまるごと隠す。
+.page-listing:has(.section-ul:empty) {
   display: none;
 }

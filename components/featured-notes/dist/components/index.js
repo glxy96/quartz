@@ -8,7 +8,7 @@ import {
   formatDate,
   relLink,
   titleOf,
-} from "../../../glxy96-notes-shared/index.js"
+} from "../../../note-cards/index.js"
 
 function Card({ entry, fromSlug, locale }) {
   const page = entry.page

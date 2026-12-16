@@ -3,6 +3,18 @@ import path from "path"
 import os from "os"
 import { exec as execCb, execSync } from "child_process"
 import { styleText, promisify } from "util"
+
+// ローカルプラグインの resolved はリポジトリ相対で保存する。
+// 絶対パスを書くと lock を別マシン（Raspi のコンテナなど）に持っていったとき解決できない。
+function localLockPath(absPath) {
+  const rel = path.relative(process.cwd(), absPath)
+  return rel.startsWith(".") ? rel : `./${rel}`
+}
+
+function localAbs(entry) {
+  return entry.commit === "local" ? path.resolve(process.cwd(), entry.resolved) : entry.resolved
+}
+
 import {
   readPluginsJson,
   writePluginsJson,
@@ -620,7 +632,7 @@ export async function handlePluginInstallUnified({
           symlinkOrCopySync(resolvedPath, pluginDir)
           lockfile.plugins[name] = {
             source: entry.source,
-            resolved: resolvedPath,
+            resolved: localLockPath(resolvedPath),
             commit: "local",
             ...(subdir && { subdir }),
             installedAt: new Date().toISOString(),
@@ -800,13 +812,13 @@ export async function handlePluginInstallUnified({
 
       if (entry.commit === "local") {
         try {
-          if (!fs.existsSync(entry.resolved)) {
+          if (!fs.existsSync(localAbs(entry))) {
             console.log(styleText("red", `  ✗ ${name}: local path missing: ${entry.resolved}`))
             failed++
             continue
           }
           fs.mkdirSync(path.dirname(pluginDir), { recursive: true })
-          symlinkOrCopySync(entry.resolved, pluginDir)
+          symlinkOrCopySync(localAbs(entry), pluginDir)
           console.log(styleText("green", `✓ ${name} restored (local symlink)`))
           restoredPlugins.push({ name, pluginDir })
           installed++
@@ -886,7 +898,9 @@ export async function handlePluginInstallUnified({
     if (failed === 0) {
       console.log(styleText("green", `✓ Restored ${installed} plugin(s)`))
     } else {
-      console.log(styleText("yellow", `⚠ Restored ${installed} plugin(s), ${failed} failed`))
+      // 一部だけ入って先に進むと、ビルドで初めて気付くことになる。配備側で止める。
+      process.exitCode = 1
+      console.log(styleText("red", `✗ Restored ${installed} plugin(s), ${failed} failed`))
     }
     return
   }
@@ -1027,7 +1041,7 @@ export async function handlePluginInstallUnified({
       try {
         if (fs.existsSync(pluginDir)) {
           const stat = fs.lstatSync(pluginDir)
-          if (stat.isSymbolicLink() && fs.readlinkSync(pluginDir) === entry.resolved) {
+          if (stat.isSymbolicLink() && fs.readlinkSync(pluginDir) === localAbs(entry)) {
             console.log(styleText("gray", `  ✓ ${name} (local) already linked`))
             installed++
             continue
@@ -1035,13 +1049,13 @@ export async function handlePluginInstallUnified({
           if (stat.isSymbolicLink()) fs.unlinkSync(pluginDir)
           else fs.rmSync(pluginDir, { recursive: true })
         }
-        if (!fs.existsSync(entry.resolved)) {
+        if (!fs.existsSync(localAbs(entry))) {
           console.log(styleText("red", `  ✗ ${name}: local path missing: ${entry.resolved}`))
           failed++
           continue
         }
         fs.mkdirSync(path.dirname(pluginDir), { recursive: true })
-        symlinkOrCopySync(entry.resolved, pluginDir)
+        symlinkOrCopySync(localAbs(entry), pluginDir)
         console.log(styleText("green", `  ✓ ${name} (local) linked`))
         pluginsToBuild.push({ name, pluginDir })
         installed++
@@ -1151,7 +1165,9 @@ export async function handlePluginInstallUnified({
   if (failed === 0) {
     console.log(styleText("green", `✓ Installed ${installed} plugin(s)`))
   } else {
-    console.log(styleText("yellow", `⚠ Installed ${installed} plugin(s), ${failed} failed`))
+    // 不足したまま先に進むとビルドで初めて気付く。配備側で止める。
+    process.exitCode = 1
+    console.log(styleText("red", `✗ Installed ${installed} plugin(s), ${failed} failed`))
   }
 }
 
@@ -1230,7 +1246,7 @@ export async function handlePluginAdd(
         symlinkOrCopySync(resolvedPath, pluginDir)
         lockfile.plugins[name] = {
           source,
-          resolved: resolvedPath,
+          resolved: localLockPath(resolvedPath),
           commit: "local",
           ...(subdir && { subdir }),
           installedAt: new Date().toISOString(),

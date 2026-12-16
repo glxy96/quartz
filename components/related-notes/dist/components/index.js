@@ -6,7 +6,7 @@ import {
   relatedPages,
   relLink,
   titleOf,
-} from "../../../glxy96-notes-shared/index.js"
+} from "../../../note-cards/index.js"
 
 function RelatedCard({ entry, fromSlug, locale }) {
   const page = entry.page
