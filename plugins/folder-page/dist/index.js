@@ -375,7 +375,8 @@ function byDateAndAlphabeticalFolderFirst(_cfg) {
     // glxy96: weekly の一覧は古い週が上に来るようファイル名の昇順にする
     const w1 = f1.slug ?? "", w2 = f22.slug ?? "";
     if (w1.startsWith("weekly/") && w2.startsWith("weekly/")) {
-      return w1.localeCompare(w2);
+      // 新しい週が上に来るよう、ファイル名の降順
+      return w2.localeCompare(w1);
     }
     if (f1.dates && f22.dates) {
       return (getDate(f22)?.getTime() ?? 0) - (getDate(f1)?.getTime() ?? 0);

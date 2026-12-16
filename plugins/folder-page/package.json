@@ -1,7 +1,7 @@
 {
   "name": "folder-page",
   "version": "1.0.0",
-  "description": "vendored copy of @quartz-community/folder-page; weekly folder listing sorted alphabetically",
+  "description": "vendored copy of @quartz-community/folder-page; weekly folder listing sorted newest first",
   "type": "module",
   "main": "./dist/index.js",
   "exports": {
@@ -12,7 +12,7 @@
   },
   "quartz": {
     "name": "folder-page",
-    "displayName": "Folder Page (glxy96: weekly asc)",
+    "displayName": "Folder Page (glxy96: weekly newest first)",
     "category": [
       "pageType",
       "component"
