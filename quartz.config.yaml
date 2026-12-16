@@ -81,7 +81,7 @@ plugins:
       repo: https://github.com/glxy96/quartz-plugins.git
       subdir: footnote-figcaption
       name: footnote-figcaption
-      ref: v1.0.0
+      ref: v1.0.1
     enabled: true
     order: 35
   - source:

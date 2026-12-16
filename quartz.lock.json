@@ -30,12 +30,12 @@
         "repo": "https://github.com/glxy96/quartz-plugins.git",
         "subdir": "footnote-figcaption",
         "name": "footnote-figcaption",
-        "ref": "v1.0.0"
+        "ref": "v1.0.1"
       },
       "resolved": "https://github.com/glxy96/quartz-plugins.git",
-      "commit": "bc4af8eb7b59f23c14ba55d381b4248a7e40be6a",
+      "commit": "d2c554b0fffc933c5ad8f94fb479d6ec30961106",
       "subdir": "footnote-figcaption",
-      "installedAt": "2026-12-14T12:34:20.096Z"
+      "installedAt": "2026-12-16T12:32:40.739Z"
     },
     "noindex": {
       "source": {
