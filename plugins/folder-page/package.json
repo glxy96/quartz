@@ -1,0 +1,38 @@
+{
+  "name": "folder-page",
+  "version": "1.0.0",
+  "description": "vendored copy of @quartz-community/folder-page; weekly folder listing sorted alphabetically",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "quartz": {
+    "name": "folder-page",
+    "displayName": "Folder Page (glxy96: weekly asc)",
+    "category": [
+      "pageType",
+      "component"
+    ],
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 50,
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "showFolderCount": true,
+      "showSubfolders": true
+    },
+    "optionSchema": {
+      "showFolderCount": {
+        "type": "boolean"
+      },
+      "showSubfolders": {
+        "type": "boolean"
+      }
+    }
+  }
+}
