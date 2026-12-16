@@ -1,0 +1,36 @@
+{
+  "name": "cdn-images",
+  "version": "1.0.0",
+  "description": "rewrite body images to Cloudflare Images transformation URLs with a srcset",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "quartz": {
+    "name": "cdn-images",
+    "displayName": "CDN Images",
+    "category": "transformer",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "requiresInstall": false,
+    "dependencies": [],
+    "defaultOrder": 65,
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "widths": [800, 1600],
+      "sizes": "(max-width: 800px) 100vw, 800px"
+    },
+    "optionSchema": {
+      "widths": {
+        "type": "array"
+      },
+      "sizes": {
+        "type": "string"
+      }
+    }
+  }
+}

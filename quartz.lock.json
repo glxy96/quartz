@@ -1,6 +1,12 @@
 {
   "version": "1.0.0",
   "plugins": {
+    "cdn-images": {
+      "source": "./plugins/cdn-images",
+      "resolved": "./plugins/cdn-images",
+      "commit": "local",
+      "installedAt": "2026-12-16T17:15:13.391Z"
+    },
     "content-meta": {
       "source": "./components/content-meta",
       "resolved": "./components/content-meta",
@@ -64,11 +70,11 @@
     "quartz-image-zoom": {
       "source": {
         "repo": "https://github.com/glxy96/quartz-image-zoom.git",
-        "ref": "v1.0.0"
+        "ref": "v1.0.2"
       },
       "resolved": "https://github.com/glxy96/quartz-image-zoom.git",
-      "commit": "eb516f150d95859c31c1fa5507f2fd81b35bbb15",
-      "installedAt": "2026-12-16T12:59:08.655Z"
+      "commit": "bab32a19e2428bc18cb03b3e879cbdc96cf58c6e",
+      "installedAt": "2026-12-16T17:20:27.092Z"
     },
     "reader-mode": {
       "source": "./components/reader-mode",
