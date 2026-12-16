@@ -224,4 +224,19 @@ describe("firstImageSource", () => {
     assert.strictEqual(firstImageSource("![](https://example.com/a.png)"), null)
     assert.strictEqual(firstImageSource("no images"), null)
   })
+
+  test("ignores image syntax written inside code", () => {
+    const fenced = "解説です。\n\n```\n![[DSCF2956.jpeg]][^1]\n```\n\n本文。"
+    assert.strictEqual(firstImageSource(fenced), null)
+
+    const inline = "`![[photo.jpeg]]` のように書く。"
+    assert.strictEqual(firstImageSource(inline), null)
+
+    const afterCode = "```\n![[example.png]]\n```\n\n![[real.jpeg]]"
+    assert.strictEqual(firstImageSource(afterCode), "real.jpeg")
+
+    // page.text はレンダリング後で、コードは <pre>/<code> になっている
+    const rendered = '<p>本文</p><pre><code>![[a.jpeg]]</code></pre>'
+    assert.strictEqual(firstImageSource(rendered), null)
+  })
 })

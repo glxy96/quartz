@@ -68,9 +68,32 @@ export function stripFrontmatter(text) {
   return raw
 }
 
+// Code blocks are not rendered as images: a `![[photo.jpeg]]` written inside a
+// fence or an inline code span is an example, not a picture. Drop them before
+// looking for the first image.
+export function stripCodeRegions(text) {
+  // page.text reaches this function already rendered, so code lives in
+  // <pre>/<code> elements instead of fences.
+  const html = String(text ?? "")
+    .replace(/<pre\b[\s\S]*?<\/pre>/gi, "")
+    .replace(/<code\b[\s\S]*?<\/code>/gi, "")
+  const out = []
+  let fenced = false
+  for (const line of html.split("\n")) {
+    const trimmed = line.trimStart()
+    if (trimmed.startsWith("```") || trimmed.startsWith("~~~")) {
+      fenced = !fenced
+      continue
+    }
+    if (fenced) continue
+    out.push(line.replace(/`[^`]*`/g, ""))
+  }
+  return out.join("\n")
+}
+
 // First image reference in the body; non-image embeds are skipped.
 export function firstImageSource(text) {
-  const body = stripFrontmatter(text)
+  const body = stripCodeRegions(stripFrontmatter(text))
   const found = []
 
   // ![alt](destination "optional title")
@@ -316,7 +339,11 @@ export function resolvePageThumb(page, allFiles, contentDir) {
     if (info) return info
   }
 
-  const bodySource = page.glxy96FirstImage || firstImageSource(page.text)
+  // プラグインが「画像なし」と判断したページは "" が入る。page.text は
+  // コードブロックの中身が残った本文なので、そこからの再判定はしない。
+  const recorded = page.glxy96FirstImage
+  const bodySource =
+    typeof recorded === "string" ? recorded || null : firstImageSource(page.text)
   if (bodySource) {
     const src = resolveSource(bodySource, page, allFiles, contentDir)
     if (src) {

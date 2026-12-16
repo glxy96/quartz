@@ -11,8 +11,7 @@ export default function Glxy96NoteImage() {
       return [
         () => (tree, file) => {
           if (file.data && typeof file.data.glxy96FirstImage !== "string") {
-            const first = firstImageSource(file.value)
-            if (first) file.data.glxy96FirstImage = first
+            file.data.glxy96FirstImage = firstImageSource(file.value) ?? ""
           }
         },
       ]
