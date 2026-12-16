@@ -5,25 +5,25 @@
       "source": "./components/content-meta",
       "resolved": "./components/content-meta",
       "commit": "local",
-      "installedAt": "2026-12-14T12:34:19.403Z"
+      "installedAt": "2026-12-16T12:59:07.995Z"
     },
     "featured-notes": {
       "source": "./components/featured-notes",
       "resolved": "./components/featured-notes",
       "commit": "local",
-      "installedAt": "2026-12-14T12:34:19.403Z"
+      "installedAt": "2026-12-16T12:59:07.995Z"
     },
     "first-image": {
       "source": "./plugins/first-image",
       "resolved": "./plugins/first-image",
       "commit": "local",
-      "installedAt": "2026-12-14T12:34:19.402Z"
+      "installedAt": "2026-12-16T12:59:07.994Z"
     },
     "footer": {
       "source": "./components/footer",
       "resolved": "./components/footer",
       "commit": "local",
-      "installedAt": "2026-12-14T12:34:19.403Z"
+      "installedAt": "2026-12-16T12:59:07.995Z"
     },
     "footnote-figcaption": {
       "source": {
@@ -35,25 +35,25 @@
       "resolved": "https://github.com/glxy96/quartz-plugins.git",
       "commit": "d2c554b0fffc933c5ad8f94fb479d6ec30961106",
       "subdir": "footnote-figcaption",
-      "installedAt": "2026-12-16T12:32:40.739Z"
+      "installedAt": "2026-12-16T12:59:08.670Z"
     },
     "noindex": {
       "source": {
         "repo": "https://github.com/glxy96/quartz-plugins.git",
         "subdir": "noindex",
         "name": "noindex",
-        "ref": "v1.0.0"
+        "ref": "v1.0.1"
       },
       "resolved": "https://github.com/glxy96/quartz-plugins.git",
-      "commit": "bc4af8eb7b59f23c14ba55d381b4248a7e40be6a",
+      "commit": "d2c554b0fffc933c5ad8f94fb479d6ec30961106",
       "subdir": "noindex",
-      "installedAt": "2026-12-14T12:34:20.090Z"
+      "installedAt": "2026-12-16T12:59:08.650Z"
     },
     "og-image": {
       "source": "./plugins/og-image",
       "resolved": "./plugins/og-image",
       "commit": "local",
-      "installedAt": "2026-12-14T12:34:19.403Z"
+      "installedAt": "2026-12-16T12:59:07.995Z"
     },
     "quartz-image-zoom": {
       "source": {
@@ -62,25 +62,25 @@
       },
       "resolved": "https://github.com/glxy96/quartz-image-zoom.git",
       "commit": "eb516f150d95859c31c1fa5507f2fd81b35bbb15",
-      "installedAt": "2026-12-14T12:34:20.083Z"
+      "installedAt": "2026-12-16T12:59:08.655Z"
     },
     "reader-mode": {
       "source": "./components/reader-mode",
       "resolved": "./components/reader-mode",
       "commit": "local",
-      "installedAt": "2026-12-14T12:34:19.403Z"
+      "installedAt": "2026-12-16T12:59:07.995Z"
     },
     "related-notes": {
       "source": "./components/related-notes",
       "resolved": "./components/related-notes",
       "commit": "local",
-      "installedAt": "2026-12-14T12:34:19.403Z"
+      "installedAt": "2026-12-16T12:59:07.996Z"
     },
     "thumbnails": {
       "source": "./plugins/thumbnails",
       "resolved": "./plugins/thumbnails",
       "commit": "local",
-      "installedAt": "2026-12-14T12:34:19.403Z"
+      "installedAt": "2026-12-16T12:59:07.995Z"
     }
   }
 }

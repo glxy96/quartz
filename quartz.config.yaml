@@ -88,7 +88,7 @@ plugins:
       repo: https://github.com/glxy96/quartz-plugins.git
       subdir: noindex
       name: noindex
-      ref: v1.0.0
+      ref: v1.0.1
     enabled: true
     order: 45
   - source:
