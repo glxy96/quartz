@@ -35,3 +35,16 @@ html body dialog.lightbox img {
 .page-listing:has(.section-ul:empty) {
   display: none;
 }
+
+// 画像直後の脚注キャプション（footnote-figcaption）。既定では本文と同サイズ・同色で
+// キャプションに見えないため、一段小さくして色を落とす。
+html body article figure.figure-annotated {
+  margin: 1.5rem 0;
+}
+
+html body article figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--gray);
+}
